@@ -1,0 +1,4 @@
+# Core pipeline: Python standard library only (3.9+).
+# Needed only for the OpenVAS/GVM scan step:
+python-gvm>=24.1
+streamlit>=1.38,<2

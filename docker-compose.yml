@@ -1,0 +1,21 @@
+services:
+  vulnpipe:
+    build: .
+    container_name: vulnpipe-dashboard
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      # Keep the dashboard private on the host; expose through HTTPS reverse proxy/VPN.
+      - "127.0.0.1:8501:8501"
+    cap_add:
+      - NET_RAW
+      - NET_ADMIN
+    volumes:
+      - vulnpipe_reports:/app/reports
+    security_opt:
+      - no-new-privileges:true
+    init: true
+
+volumes:
+  vulnpipe_reports:
