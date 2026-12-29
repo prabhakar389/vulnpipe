@@ -11,7 +11,7 @@ import urllib.request
 from http.server import ThreadingHTTPServer
 from pathlib import Path
 
-from vulnpipe.aegisgraph.api import _make_handler, run_analysis_payload
+from vulnpipe.aegisgraph.api import _load_demo_vulnpipe, _make_handler, run_analysis_payload
 from vulnpipe.aegisgraph.audit import HashChainedAuditLog, verify_audit_chain
 from vulnpipe.aegisgraph.chokepoint import benchmark_remediation, find_choke_points
 from vulnpipe.aegisgraph.cli import main as aegis_main
@@ -25,13 +25,12 @@ from vulnpipe.aegisgraph.validator import validate_paths
 
 ROOT = Path(__file__).resolve().parent.parent
 SAMPLES = ROOT / "samples" / "aegisgraph"
-DEMO_FINDINGS = ROOT / "reports" / "demo-20261218-044948" / "findings.json"
 
 
 class TestAegisGraphCore(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
-        cls.vp = load_json_safe(DEMO_FINDINGS)
+        cls.vp = _load_demo_vulnpipe()
         cls.tr = load_json_safe(SAMPLES / "trivy_sample.json")
         cls.tp = load_json_safe(SAMPLES / "topology.json")
         cls.tp_after = load_json_safe(SAMPLES / "topology_after.json")

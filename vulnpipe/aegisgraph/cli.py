@@ -20,7 +20,7 @@ from typing import List, Optional
 from ..cli import _run_dir
 from ..safety import ParseError, VulnPipeError, secure_mkdir, write_private
 from . import __version__
-from .api import run_analysis_payload, serve_api
+from .api import _load_demo_vulnpipe, run_analysis_payload, serve_api
 from .audit import HashChainedAuditLog, verify_audit_chain
 from .graph import build_attack_graph, export_cypher
 from .importers import from_topology_json, from_trivy_json, from_vulnpipe_report, load_json_safe
@@ -31,44 +31,6 @@ from .report import render_aegis_html, render_aegis_json, render_aegis_markdown
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 SAMPLES = ROOT / "samples" / "aegisgraph"
-DEFAULT_DEMO_VULNPIPE = ROOT / "reports" / "demo-20261218-044948" / "findings.json"
-
-
-def _load_demo_vulnpipe() -> dict:
-    if DEFAULT_DEMO_VULNPIPE.is_file():
-        return load_json_safe(DEFAULT_DEMO_VULNPIPE)
-    reports_dir = ROOT / "reports"
-    if reports_dir.is_dir():
-        candidates = sorted(reports_dir.glob("*/findings.json"), key=lambda p: p.stat().st_mtime, reverse=True)
-        if candidates:
-            return load_json_safe(candidates[0])
-    # Stateless fallback: build directly from bundled VulnPipe XML samples in memory
-    nmap_xml = ROOT / "samples" / "nmap_sample.xml"
-    openvas_xml = ROOT / "samples" / "openvas_sample.xml"
-    if nmap_xml.is_file() and openvas_xml.is_file():
-        from ..analyze import build_report
-        from ..cli import _gather, _scope_filter
-        from ..nmap_scan import parse_nmap_xml
-        from ..openvas_scan import parse_openvas_xml
-        from ..safety import load_xml_file
-
-        nres = parse_nmap_xml(load_xml_file(nmap_xml))
-        ores = parse_openvas_xml(load_xml_file(openvas_xml))
-        findings = _gather(nres.hosts, nres.findings) + ores.findings
-        notes: List[str] = []
-        findings, hosts = _scope_filter(findings, nres.hosts, ["192.168.56.0/24"], notes)
-        return build_report(
-            hosts,
-            findings,
-            business="Acme Enterprise Lab",
-            scope=["192.168.56.0/24"],
-            profile="imported results",
-            notes=notes,
-            nmap_ran=True,
-            openvas_ran=True,
-            hostnames=ores.hostnames,
-        )
-    raise ParseError("No VulnPipe findings.json or bundled samples found. Run 'python -m vulnpipe demo' first.")
 
 
 def _reconstruct_chokepoints(rep: dict) -> List[ChokePoint]:

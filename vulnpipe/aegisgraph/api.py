@@ -24,6 +24,43 @@ _DEFAULT_VULNPIPE = _ROOT / "reports" / "demo-20261218-044948" / "findings.json"
 _SAMPLES = _ROOT / "samples" / "aegisgraph"
 
 
+def _load_demo_vulnpipe() -> dict:
+    """Load the latest demo findings.json if present, else build from bundled XML samples."""
+    if _DEFAULT_VULNPIPE.is_file():
+        return load_json_safe(_DEFAULT_VULNPIPE)
+    reports_dir = _ROOT / "reports"
+    if reports_dir.is_dir():
+        candidates = sorted(reports_dir.glob("*/findings.json"), key=lambda p: p.stat().st_mtime, reverse=True)
+        if candidates:
+            return load_json_safe(candidates[0])
+    nmap_xml = _ROOT / "samples" / "nmap_sample.xml"
+    openvas_xml = _ROOT / "samples" / "openvas_sample.xml"
+    if nmap_xml.is_file() and openvas_xml.is_file():
+        from ..analyze import build_report
+        from ..cli import _gather, _scope_filter
+        from ..nmap_scan import parse_nmap_xml
+        from ..openvas_scan import parse_openvas_xml
+        from ..safety import load_xml_file
+
+        nres = parse_nmap_xml(load_xml_file(nmap_xml))
+        ores = parse_openvas_xml(load_xml_file(openvas_xml))
+        findings = _gather(nres.hosts, nres.findings) + ores.findings
+        notes: list[str] = []
+        findings, hosts = _scope_filter(findings, nres.hosts, ["192.168.56.0/24"], notes)
+        return build_report(
+            hosts,
+            findings,
+            business="Acme Enterprise Lab",
+            scope=["192.168.56.0/24"],
+            profile="imported results",
+            notes=notes,
+            nmap_ran=True,
+            openvas_ran=True,
+            hostnames=ores.hostnames,
+        )
+    raise ParseError("No VulnPipe findings.json or bundled samples found. Run 'python -m vulnpipe demo' first.")
+
+
 def run_analysis_payload(
     vulnpipe_report: dict,
     *,
@@ -129,7 +166,7 @@ def _make_handler(api_token: str, allow_unauth: bool):
                 return
             if self.path == "/api/v1/demo":
                 try:
-                    vp = load_json_safe(_DEFAULT_VULNPIPE)
+                    vp = _load_demo_vulnpipe()
                     tr = load_json_safe(_SAMPLES / "trivy_sample.json") if (_SAMPLES / "trivy_sample.json").is_file() else None
                     tp = load_json_safe(_SAMPLES / "topology.json") if (_SAMPLES / "topology.json").is_file() else None
                     res = run_analysis_payload(vp, trivy_data=tr, topology_data=tp, validation_mode="simulate")
