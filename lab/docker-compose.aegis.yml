@@ -1,0 +1,36 @@
+# Isolated multi-tier Purple-Team practice lab for AegisGraph.
+# All networks are isolated (`internal: true`) except explicit localhost bindings.
+# Never deploy this file to a public server.
+
+services:
+  dmz-gateway:
+    image: nginx:1.25-alpine
+    container_name: aegis-dmz-gateway
+    networks:
+      - dmz
+    ports:
+      - "127.0.0.1:8088:80"
+    restart: unless-stopped
+
+  internal-api:
+    image: python:3.12-alpine
+    container_name: aegis-internal-api
+    command: ["python", "-m", "http.server", "8000", "--bind", "0.0.0.0"]
+    networks:
+      - dmz
+      - internal
+    restart: unless-stopped
+
+  crown-jewel-db:
+    image: redis:7-alpine
+    container_name: aegis-crown-jewel-db
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    networks:
+      - internal
+    restart: unless-stopped
+
+networks:
+  dmz:
+    internal: true
+  internal:
+    internal: true

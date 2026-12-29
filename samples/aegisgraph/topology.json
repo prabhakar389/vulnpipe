@@ -1,0 +1,147 @@
+{
+  "name": "Acme Enterprise Lab (Before Remediation)",
+  "entry_nodes": ["internet"],
+  "host_criticality": {
+    "192.168.56.1": 1.0,
+    "192.168.56.20": 1.2,
+    "192.168.56.30": 1.05,
+    "192.168.56.40": 0.7,
+    "192.168.56.50": 1.2
+  },
+  "host_exposure": [
+    {
+      "from": "internet",
+      "host": "192.168.56.1",
+      "port": 443,
+      "weight": 0.85,
+      "reason": "Edge router admin HTTPS exposed externally",
+      "remediation": "Restrict router HTTPS admin panel (port 443) to management VLAN / VPN only."
+    },
+    {
+      "from": "internet",
+      "host": "192.168.56.20",
+      "port": 80,
+      "weight": 0.92,
+      "reason": "Legacy web portal published via port-forward",
+      "remediation": "Remove public port-forward to legacy Apache 2.2 server; place behind WAF/reverse proxy."
+    },
+    {
+      "from": "internet",
+      "host": "192.168.56.30",
+      "port": 3389,
+      "weight": 0.90,
+      "reason": "RDP accidentally NATed for remote front-desk access",
+      "remediation": "Disable public RDP NAT on TCP/3389 immediately; require MFA-backed VPN."
+    }
+  ],
+  "containers": [
+    {
+      "id": "web-portal",
+      "name": "web-portal",
+      "host": "192.168.56.20",
+      "port": 80,
+      "image": "acme/web-portal:1.4.2"
+    }
+  ],
+  "lateral_links": [
+    {
+      "source": "svc:192.168.56.1:443",
+      "target": "192.168.56.20",
+      "weight": 0.74,
+      "reason": "Router pivot to internal LAN",
+      "remediation_title": "Segment router management from application LAN",
+      "remediation": "Enforce ACL isolating router management plane from 192.168.56.20."
+    },
+    {
+      "source": "svc:192.168.56.20:80",
+      "target": "192.168.56.20",
+      "weight": 0.90,
+      "via_finding_key": "apache",
+      "via_host": "192.168.56.20",
+      "reason": "RCE on EOL Apache grants shell on fileserver"
+    },
+    {
+      "source": "container:web-portal",
+      "target": "192.168.56.20",
+      "weight": 0.82,
+      "reason": "Privileged container mount enables host escape"
+    },
+    {
+      "source": "svc:192.168.56.30:3389",
+      "target": "192.168.56.30",
+      "weight": 0.88,
+      "via_finding_key": "CVE-2017-0144",
+      "via_host": "192.168.56.30",
+      "reason": "RDP / SMBv1 compromise on workstation"
+    },
+    {
+      "source": "192.168.56.30",
+      "target": "192.168.56.20",
+      "weight": 0.84,
+      "via_finding_key": "CVE-2017-0144",
+      "via_host": "192.168.56.30",
+      "reason": "Lateral SMB pivot from frontdesk-pc to fileserver"
+    },
+    {
+      "source": "192.168.56.20",
+      "target": "192.168.56.50",
+      "weight": 0.86,
+      "reason": "Fileserver backup job connects directly to Redis on backup-nas",
+      "remediation_title": "Firewall internal east-west traffic to backup-nas Redis (TCP/6379)",
+      "remediation": "Restrict backup-nas TCP/6379 to authenticated loopback or dedicated backup VLAN."
+    }
+  ],
+  "iam_roles": [
+    {
+      "id": "backup-svc-role",
+      "name": "backup-svc-role",
+      "assumable_by": ["192.168.56.20", "192.168.56.50"],
+      "privileges": ["backup:ReadWrite", "vault:GetSecret"],
+      "overprivileged": true,
+      "weight": 0.88,
+      "reason": "Over-broad trust policy allows fileserver and backup-nas to assume vault-admin role",
+      "remediation": "Remove 192.168.56.20 from backup-svc-role trust policy and enforce short-lived scoped tokens."
+    }
+  ],
+  "crown_jewels": [
+    {
+      "id": "customer-mysql-db",
+      "name": "Customer MySQL Database",
+      "classification": "Restricted / PII",
+      "criticality": 1.25,
+      "owner": "Data Platform Team",
+      "accessed_from": [
+        {
+          "node": "192.168.56.20",
+          "via_finding_key": "mysql",
+          "reason": "Weak MySQL root password grants full PII dump",
+          "weight": 0.94
+        }
+      ]
+    },
+    {
+      "id": "backup-vault",
+      "name": "Immutable Backup Vault",
+      "classification": "Restricted / Recovery",
+      "criticality": 1.20,
+      "owner": "Infrastructure Security",
+      "accessed_from": [
+        {
+          "node": "iam:backup-svc-role",
+          "reason": "IAM role holds vault:GetSecret and backup:ReadWrite",
+          "weight": 0.93
+        },
+        {
+          "node": "192.168.56.50",
+          "via_finding_key": "redis",
+          "reason": "Unauthenticated Redis stores backup session tokens",
+          "weight": 0.91
+        }
+      ]
+    }
+  ],
+  "lab_state": {
+    "closed_ports": [],
+    "patched_remediations": []
+  }
+}

@@ -1,0 +1,17 @@
+# Note: Standard Vercel Serverless Functions do not support persistent
+# Streamlit WebSockets or raw-socket Nmap scans. For production scanning,
+# deploy with Dockerfile + docker-compose.yml on a VPS or container host.
+FROM python:3.12-slim
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1
+WORKDIR /app
+RUN apt-get update && apt-get install -y --no-install-recommends nmap ca-certificates && rm -rf /var/lib/apt/lists/*
+COPY requirements.txt ./requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt
+COPY vulnpipe ./vulnpipe
+COPY samples ./samples
+COPY app.py README.md AEGISGRAPH.md ./
+RUN mkdir -p /app/reports && chmod 700 /app/reports \
+    && python -m vulnpipe demo --out-dir /app/reports \
+    && python -m vulnpipe aegis demo --out-dir /app/reports
+EXPOSE 80
+CMD ["sh", "-c", "exec streamlit run app.py --server.address=0.0.0.0 --server.port=${PORT:-80} --server.headless=true --server.enableCORS=true --server.enableXsrfProtection=true --browser.gatherUsageStats=false"]
