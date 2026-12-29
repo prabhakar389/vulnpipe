@@ -122,13 +122,14 @@ th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;verti
 code{background:#eef1f5;padding:1px 5px;border-radius:4px;font-size:.85em;word-break:break-all}
 pre{background:#1e293b;color:#f8fafc;padding:14px;border-radius:10px;overflow-x:auto;font-size:.82rem}
 """
+    kev_badge = '<span class="pill p-kev">KEV</span>'
     cp_rows = "".join(
         f"<tr><td>{esc(cp['rank'])}</td>"
         f"<td><strong>{esc(cp['title'])}</strong><br><span class='muted'>{esc(cp['summary'])}</span></td>"
         f"<td>{esc(cp['action_type'])}</td>"
         f"<td>{esc(cp['paths_eliminated'])}</td>"
         f"<td>{esc(cp['cumulative_coverage_pct'])}%</td>"
-        f"<td>{'<span class=\"pill p-kev\">KEV</span>' if cp.get('has_kev') else '-'}</td></tr>"
+        f"<td>{kev_badge if cp.get('has_kev') else '-'}</td></tr>"
         for cp in rep.get("choke_points", [])
     )
     path_rows = "".join(
@@ -139,6 +140,8 @@ pre{background:#1e293b;color:#f8fafc;padding:14px;border-radius:10px;overflow-x:
         f"<td><code>{esc(p['signature'])}</code><br><span class='muted'>{esc(p.get('validation_evidence', ''))}</span></td></tr>"
         for p in rep.get("attack_paths", [])[:40]
     )
+    empty_cp = '<tr><td colspan="6">No attack paths found.</td></tr>'
+    empty_path = '<tr><td colspan="5">No attack paths discovered.</td></tr>'
     parts: List[str] = [
         "<!doctype html><html lang='en'><head><meta charset='utf-8'>",
         "<meta http-equiv='Content-Security-Policy' content=\"default-src 'none'; style-src 'unsafe-inline'; img-src data:\">",
@@ -161,10 +164,10 @@ pre{background:#1e293b;color:#f8fafc;padding:14px;border-radius:10px;overflow-x:
         f"targeted fix(es), compared to <strong>{esc(b.get('naive_cvss_steps_to_zero', 0))}</strong> fixes under naive CVSS-first patching.</p>",
         "<h2>Priority Choke Points</h2>",
         "<table><thead><tr><th>#</th><th>Remediation</th><th>Type</th><th>Broken</th><th>Cumul.</th><th>KEV</th></tr></thead>",
-        f"<tbody>{cp_rows or '<tr><td colspan=\"6\">No attack paths found.</td></tr>'}</tbody></table>",
+        f"<tbody>{cp_rows or empty_cp}</tbody></table>",
         "<h2>Attack Paths to Crown Jewels</h2>",
         "<table><thead><tr><th>ID</th><th>Status</th><th>Risk</th><th>Hops</th><th>Path &amp; Evidence</th></tr></thead>",
-        f"<tbody>{path_rows or '<tr><td colspan=\"5\">No attack paths discovered.</td></tr>'}</tbody></table>",
+        f"<tbody>{path_rows or empty_path}</tbody></table>",
         "<h2>Mermaid Graph Source</h2>",
         f"<pre>{esc(rep.get('mermaid', ''))}</pre>",
         "</main></body></html>",
