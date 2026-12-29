@@ -1,0 +1,245 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta http-equiv='Content-Security-Policy' content="default-src 'none'; style-src 'unsafe-inline'; img-src data:"><meta name='viewport' content='width=device-width,initial-scale=1'><meta name='robots' content='noindex'><title>Network Security Report - Your business</title><style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2330;--muted:#5b6475;--line:#e2e6ec;
+--critical:#b00020;--high:#d84315;--medium:#b26a00;--low:#1565c0;--info:#546e7a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+main{max-width:920px;margin:0 auto;padding:24px 18px 64px}
+h1{font-size:1.9rem;margin:.2em 0}h2{font-size:1.35rem;margin:2em 0 .6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+h3{margin:0;font-size:1.1rem}.muted{color:var(--muted)}.small{font-size:.9rem}
+.hero{display:flex;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:16px}
+.grade{flex:none;margin-right:22px;width:96px;height:96px;border-radius:50%;text-align:center;line-height:96px;font-size:3.2rem;font-weight:800;color:#fff}
+.g-A,.g-B{background:#2e7d32}.g-C{background:#b26a00}.g-D{background:#d84315}.g-F{background:#b00020}
+.counts{display:flex;flex-wrap:wrap;margin:16px -5px}
+.count{flex:1 1 90px;margin:5px;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--info);border-radius:10px;padding:10px;text-align:center}
+.count b{display:block;font-size:1.7rem}.count span{font-size:.85rem;color:var(--muted)}
+.c-critical{border-top-color:var(--critical)}.c-high{border-top-color:var(--high)}.c-medium{border-top-color:var(--medium)}.c-low{border-top-color:var(--low)}
+.card{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--info);border-radius:10px;padding:16px 18px;margin:14px 0;break-inside:avoid}
+.card.s-critical{border-left-color:var(--critical)}.card.s-high{border-left-color:var(--high)}.card.s-medium{border-left-color:var(--medium)}.card.s-low{border-left-color:var(--low)}
+.badge{display:inline-block;color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:99px;margin-right:8px;vertical-align:middle;background:var(--info)}
+.b-critical{background:var(--critical)}.b-high{background:var(--high)}.b-medium{background:var(--medium)}.b-low{background:var(--low)}
+.meta{margin:.4em 0 .8em;color:var(--muted);font-size:.92rem}
+dl{margin:0}dt{font-weight:700;margin-top:.7em}dd{margin:.1em 0 0}
+.notice{background:#fff4e5;border:1px solid #ffcc80;border-radius:10px;padding:12px 16px;margin:16px 0}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);font-size:.92rem}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:#eef1f5}
+.tablewrap{overflow-x:auto}details{margin-top:.8em}summary{cursor:pointer;color:var(--muted)}
+code{background:#eef1f5;padding:1px 5px;border-radius:4px;font-size:.88em;word-break:break-all}
+ul.tight{margin:.3em 0;padding-left:1.2em}
+@media(max-width:600px){.hero{flex-direction:column;text-align:center}}
+@media print{body{background:#fff}.card,.hero,.count{box-shadow:none}details{display:block}details>*{display:block}}
+</style></head><body><main><p class='muted small'>Network security check &middot; 2026-12-18T01:30:10+00:00</p><h1>Your business: Network Security Report</h1><section class='hero'><div class='grade g-F' aria-label='Overall grade F'>F</div><div><h2 style='margin:0;border:0'>Critical. Attackers could very likely break in. Act now.</h2><p>We found <strong>13</strong> issues across <strong>5</strong> devices, <strong>8</strong> of them serious (High or Critical).</p></div></section><div class='counts'><div class='count c-critical'><b>6</b><span>Critical</span></div><div class='count c-high'><b>2</b><span>High</span></div><div class='count c-medium'><b>3</b><span>Medium</span></div><div class='count c-low'><b>2</b><span>Low</span></div><div class='count c-info'><b>0</b><span>Info</span></div></div><h2>Fix these first</h2><p>If you only have time for a few things, do these, in this order.</p>
+<article class="card s-critical" id="F-001">
+  <h3><span class="badge b-critical">Critical</span>Redis Server Unprotected by Password Authentication</h3>
+  <p class="meta">F-001 &middot; Affects 1 device &middot; <strong>Fix: Immediately (within 24-48 hours)</strong></p>
+  <dl>
+    <dt>What we found</dt><dd>A service accepts a well-known, easily guessed, or empty password.</dd>
+    <dt>Why it matters</dt><dd>Attackers try default and common passwords automatically, so this is usually the first thing they test.</dd>
+    <dt>What to do</dt><dd>Set a long, unique password on it today, and remove any default accounts you do not need.</dd>
+    <dt>Where</dt><dd><ul class="tight"><li>192.168.56.50 (backup-nas.lan), port 6379</li></ul></dd>
+    <dt>Also on the same service</dt><dd><ul class='tight'><li><strong>Data store (Redis) is reachable from the network</strong>: Make the database accept connections only from the one server that needs it (a firewall rule or the database&#x27;s &#x27;bind address&#x27; setting), and make sure it has a strong, unique password.</li></ul></dd>
+  </dl>
+  <details><summary>Technical details (for your IT person)</summary>
+    <p class="small">CVSS score: <strong>10.0</strong> &middot; Vector: <code>AV:N/AC:L/Au:N/C:C/I:C/A:C</code><br>
+    CVE references: none listed<br>Detected by: nmap, openvas &middot; Confidence: 90%</p>
+    <p class="small">The remote Redis server is not protected by a password.
+The remote Redis server is not protected by a password.</p>
+  </details>
+</article>
+<article class="card s-critical" id="F-002">
+  <h3><span class="badge b-critical">Critical</span>File server contains a known hidden back door (vsftpd 2.3.4)</h3>
+  <p class="meta">F-002 &middot; Affects 1 device &middot; <strong>Fix: Immediately (within 24-48 hours)</strong></p>
+  <dl>
+    <dt>What we found</dt><dd>The file-transfer program on this device is version 2.3.4 of vsftpd. That exact release was tampered with and contains a hidden back door.</dd>
+    <dt>Why it matters</dt><dd>An attacker can connect and instantly get full control of the machine without any password.</dd>
+    <dt>What to do</dt><dd>Treat the machine as compromised: take it off the network, reinstall it from a trusted source, change every password that was stored on it.</dd>
+    <dt>Where</dt><dd><ul class="tight"><li>192.168.56.20 (fileserver.lan), port 21</li></ul></dd>
+    <dt>Also on the same service</dt><dd><ul class='tight'><li><strong>Unencrypted file-transfer (FTP) service is open</strong>: Switch to SFTP (file transfer over SSH) or FTPS, and turn plain FTP off. If nobody uses it, disable it completely.</li><li><strong>vsftpd Compromised Source Packages Backdoor Vulnerability</strong>: Download a fresh copy of vsftpd from the vendor and reinstall.</li></ul></dd>
+  </dl>
+  <details><summary>Technical details (for your IT person)</summary>
+    <p class="small">CVSS score: <strong>9.8</strong> &middot; Vector: <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code><br>
+    CVE references: CVE-2011-2523<br>Detected by: nmap, openvas &middot; Confidence: 99%</p>
+    <p class="small">Detected &#x27;vsftpd 2.3.4&#x27; on port 21. Based on the version banner only.</p>
+  </details>
+</article>
+<article class="card s-critical" id="F-003">
+  <h3><span class="badge b-critical">Critical</span>Telnet remote login is open</h3>
+  <p class="meta">F-003 &middot; Affects 1 device &middot; <strong>Fix: Immediately (within 24-48 hours)</strong></p>
+  <dl>
+    <dt>What we found</dt><dd>A device lets people log in remotely using Telnet, an old method that sends passwords with no encryption.</dd>
+    <dt>Why it matters</dt><dd>Anyone on your network can read the username and password as they travel, then take full control of the device.</dd>
+    <dt>What to do</dt><dd>Turn Telnet off and use SSH instead. If the device cannot do that, replace it or block it with the firewall.</dd>
+    <dt>Where</dt><dd><ul class="tight"><li>192.168.56.20 (fileserver.lan), port 23</li></ul></dd>
+    <dt>Also on the same service</dt><dd><ul class='tight'><li><strong>Telnet Unencrypted Cleartext Login</strong>: Turn Telnet off and use SSH instead.</li></ul></dd>
+  </dl>
+  <details><summary>Technical details (for your IT person)</summary>
+    <p class="small">CVSS score: <strong>9.8</strong> &middot; Vector: <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code><br>
+    CVE references: none listed<br>Detected by: nmap, openvas &middot; Confidence: 90%</p>
+    <p class="small">Open TCP port 23, service &#x27;telnet&#x27; (Linux telnetd).</p>
+  </details>
+</article>
+<article class="card s-critical" id="F-004">
+  <h3><span class="badge b-critical">Critical</span>Microsoft Windows SMBv1 Multiple Vulnerabilities (MS17-010)</h3>
+  <p class="meta">F-004 &middot; Affects 1 device &middot; <strong>Fix: Immediately (within 24-48 hours)</strong></p>
+  <dl>
+    <dt>What we found</dt><dd>The Windows file-sharing service on this computer has serious known flaws.</dd>
+    <dt>Why it matters</dt><dd>These are the flaws used by the WannaCry and NotPetya ransomware: an attacker can take over the computer without a password and spread to others.</dd>
+    <dt>What to do</dt><dd>Install all pending Windows updates immediately, turn off SMBv1, and replace the computer if it runs an unsupported Windows version.</dd>
+    <dt>Where</dt><dd><ul class="tight"><li>192.168.56.30 (frontdesk-pc.lan), port 445</li></ul></dd>
+    <dt>Also on the same service</dt><dd><ul class='tight'><li><strong>Windows file sharing (SMB) is reachable</strong>: Make sure every Windows update is installed, turn off the old SMBv1 protocol, and allow file sharing only on machines that truly need it.</li></ul></dd>
+  </dl>
+  <details><summary>Technical details (for your IT person)</summary>
+    <p class="small">CVSS score: <strong>9.3</strong> &middot; Vector: <code>AV:N/AC:M/Au:N/C:C/I:C/A:C</code><br>
+    CVE references: CVE-2017-0143, CVE-2017-0144<br>Detected by: nmap, openvas &middot; Confidence: 95%</p>
+    <p class="small">This host is missing a critical security update according to Microsoft Bulletin MS17-010. Successful exploitation allows remote code execution.
+This host is missing a critical security update according to Microsoft Bulletin MS17-010. Successful exploitation allows remote code execution.</p>
+  </details>
+</article>
+<article class="card s-critical" id="F-005">
+  <h3><span class="badge b-critical">Critical</span>MySQL / MariaDB weak password</h3>
+  <p class="meta">F-005 &middot; Affects 1 device &middot; <strong>Fix: Immediately (within 24-48 hours)</strong></p>
+  <dl>
+    <dt>What we found</dt><dd>A service accepts a well-known, easily guessed, or empty password.</dd>
+    <dt>Why it matters</dt><dd>Attackers try default and common passwords automatically, so this is usually the first thing they test.</dd>
+    <dt>What to do</dt><dd>Set a long, unique password on it today, and remove any default accounts you do not need.</dd>
+    <dt>Where</dt><dd><ul class="tight"><li>192.168.56.20 (fileserver.lan), port 3306</li></ul></dd>
+    <dt>Also on the same service</dt><dd><ul class='tight'><li><strong>Database (MySQL) is reachable from the network</strong>: Make the database accept connections only from the one server that needs it (a firewall rule or the database&#x27;s &#x27;bind address&#x27; setting), and make sure it has a strong, unique password.</li><li><strong>Database software (MySQL) is out of date</strong>: Upgrade to a version that is still supported. If your provider says it has been patched by the operating-system vendor, ask them to confirm that in writing.</li></ul></dd>
+  </dl>
+  <details><summary>Technical details (for your IT person)</summary>
+    <p class="small">CVSS score: <strong>9.0</strong> &middot; Vector: <code>AV:N/AC:L/Au:N/C:C/I:C/A:P</code><br>
+    CVE references: none listed<br>Detected by: nmap, openvas &middot; Confidence: 95%</p>
+    <p class="small">It was possible to login into the remote MySQL as root using weak credentials.
+It was possible to login into the remote MySQL as root using weak credentials.</p>
+  </details>
+</article><h2>Everything else we found</h2>
+<article class="card s-critical" id="F-006">
+  <h3><span class="badge b-critical">Critical</span>Apache HTTP Server End of Life (EOL) Detection</h3>
+  <p class="meta">F-006 &middot; Affects 1 device &middot; <strong>Fix: Immediately (within 24-48 hours)</strong></p>
+  <dl>
+    <dt>What we found</dt><dd>Software on this device is no longer supported by its maker.</dd>
+    <dt>Why it matters</dt><dd>It will not receive security fixes any more, so every new flaw found stays open permanently.</dd>
+    <dt>What to do</dt><dd>Plan an upgrade or replacement. Until then, keep it off the internet and isolate it from important systems.</dd>
+    <dt>Where</dt><dd><ul class="tight"><li>192.168.56.20 (fileserver.lan), port 80</li></ul></dd>
+    <dt>Also on the same service</dt><dd><ul class='tight'><li><strong>Website software (Apache) is out of date</strong>: Upgrade to a version that is still supported. If your provider says it has been patched by the operating-system vendor, ask them to confirm that in writing.</li></ul></dd>
+  </dl>
+  <details><summary>Technical details (for your IT person)</summary>
+    <p class="small">CVSS score: <strong>10.0</strong> &middot; Vector: <code>AV:N/AC:L/Au:N/C:C/I:C/A:C</code><br>
+    CVE references: none listed<br>Detected by: nmap, openvas &middot; Confidence: 80%</p>
+    <p class="small">The installed version of Apache HTTP Server has reached end of life and no longer receives security updates.
+The installed version of Apache HTTP Server has reached end of life and no longer receives security updates.</p>
+  </details>
+</article>
+<article class="card s-high" id="F-007">
+  <h3><span class="badge b-high">High</span>Windows file sharing (SMB) is reachable</h3>
+  <p class="meta">F-007 &middot; Affects 2 devices &middot; <strong>Fix: Within 1 week</strong></p>
+  <dl>
+    <dt>What we found</dt><dd>The device offers Windows file sharing to the network. This is normal on file servers but dangerous on desktops.</dd>
+    <dt>Why it matters</dt><dd>File sharing has been the entry point for major ransomware outbreaks. If it is out of date, an attacker can spread from one computer to all of them.</dd>
+    <dt>What to do</dt><dd>Make sure every Windows update is installed, turn off the old SMBv1 protocol, and allow file sharing only on machines that truly need it.</dd>
+    <dt>Where</dt><dd><ul class="tight"><li>192.168.56.20 (fileserver.lan), port 139</li><li>192.168.56.20 (fileserver.lan), port 445</li></ul></dd>
+    
+  </dl>
+  <details><summary>Technical details (for your IT person)</summary>
+    <p class="small">CVSS score: <strong>8.8</strong> &middot; Vector: <code>CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H</code><br>
+    CVE references: none listed<br>Detected by: nmap &middot; Confidence: 90%</p>
+    <p class="small">Open TCP port 139, service &#x27;netbios-ssn&#x27; (Samba smbd 3.X - 4.X).</p>
+  </details>
+</article>
+<article class="card s-high" id="F-008">
+  <h3><span class="badge b-high">High</span>Remote Desktop (RDP) is reachable</h3>
+  <p class="meta">F-008 &middot; Affects 1 device &middot; <strong>Fix: Within 1 week</strong></p>
+  <dl>
+    <dt>What we found</dt><dd>Remote Desktop is switched on, which lets someone operate this computer from elsewhere.</dd>
+    <dt>Why it matters</dt><dd>Attackers constantly try common passwords against Remote Desktop. A successful guess gives them full control, and it is a leading way ransomware gets in.</dd>
+    <dt>What to do</dt><dd>Turn it off if you do not use it. If you do, put it behind a VPN, require strong passwords and two-step login, and never expose it directly to the internet.</dd>
+    <dt>Where</dt><dd><ul class="tight"><li>192.168.56.30 (frontdesk-pc.lan), port 3389</li></ul></dd>
+    
+  </dl>
+  <details><summary>Technical details (for your IT person)</summary>
+    <p class="small">CVSS score: <strong>8.1</strong> &middot; Vector: <code>CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H</code><br>
+    CVE references: none listed<br>Detected by: nmap &middot; Confidence: 90%</p>
+    <p class="small">Open TCP port 3389, service &#x27;ms-wbt-server&#x27; (Microsoft Terminal Services).</p>
+  </details>
+</article>
+<article class="card s-medium" id="F-009">
+  <h3><span class="badge b-medium">Medium</span>SSL/TLS: Report Weak Cipher Suites</h3>
+  <p class="meta">F-009 &middot; Affects 1 device &middot; <strong>Fix: Within 30 days</strong></p>
+  <dl>
+    <dt>What we found</dt><dd>The encryption used by this service is outdated or weak.</dd>
+    <dt>Why it matters</dt><dd>Someone able to watch the traffic may be able to decrypt what is sent, such as logins or customer data.</dd>
+    <dt>What to do</dt><dd>Update the service&#x27;s encryption settings to allow only TLS 1.2 or newer; ask your IT provider or the device&#x27;s manual.</dd>
+    <dt>Where</dt><dd><ul class="tight"><li>192.168.56.1 (router.lan), port 443</li></ul></dd>
+    
+  </dl>
+  <details><summary>Technical details (for your IT person)</summary>
+    <p class="small">CVSS score: <strong>4.3</strong> &middot; Vector: <code>AV:N/AC:M/Au:N/C:P/I:N/A:N</code><br>
+    CVE references: CVE-2013-2566, CVE-2015-2808<br>Detected by: openvas &middot; Confidence: 98%</p>
+    <p class="small">This routine reports all weak SSL/TLS cipher suites accepted by a service.
+This routine reports all weak SSL/TLS cipher suites accepted by a service.</p>
+  </details>
+</article>
+<article class="card s-medium" id="F-010">
+  <h3><span class="badge b-medium">Medium</span>SSL/TLS: Certificate Expired</h3>
+  <p class="meta">F-010 &middot; Affects 1 device &middot; <strong>Fix: Within 30 days</strong></p>
+  <dl>
+    <dt>What we found</dt><dd>The security certificate on this service is expired or not trustworthy.</dd>
+    <dt>Why it matters</dt><dd>People get browser warnings and learn to click past them, which makes real attacks easy to miss.</dd>
+    <dt>What to do</dt><dd>Replace the certificate with a valid one (free certificates are available from Let&#x27;s Encrypt).</dd>
+    <dt>Where</dt><dd><ul class="tight"><li>192.168.56.30 (frontdesk-pc.lan), port 3389</li></ul></dd>
+    
+  </dl>
+  <details><summary>Technical details (for your IT person)</summary>
+    <p class="small">CVSS score: <strong>5.0</strong> &middot; Vector: <code>AV:N/AC:L/Au:N/C:N/I:P/A:N</code><br>
+    CVE references: none listed<br>Detected by: openvas &middot; Confidence: 80%</p>
+    <p class="small">The remote server&#x27;s SSL/TLS certificate has already expired.
+The remote server&#x27;s SSL/TLS certificate has already expired.</p>
+  </details>
+</article>
+<article class="card s-medium" id="F-011">
+  <h3><span class="badge b-medium">Medium</span>Remote-login software (OpenSSH) is very old <span class="muted">(likely - please verify)</span></h3>
+  <p class="meta">F-011 &middot; Affects 1 device &middot; <strong>Fix: Within 30 days</strong></p>
+  <dl>
+    <dt>What we found</dt><dd>The secure remote-login service is an old release that is missing years of security improvements.</dd>
+    <dt>Why it matters</dt><dd>Software that no longer receives security updates collects publicly known flaws, and attackers run automated tools that look for exactly those.</dd>
+    <dt>What to do</dt><dd>Upgrade to a version that is still supported. If your provider says it has been patched by the operating-system vendor, ask them to confirm that in writing.</dd>
+    <dt>Where</dt><dd><ul class="tight"><li>192.168.56.20 (fileserver.lan), port 22</li></ul></dd>
+    
+  </dl>
+  <details><summary>Technical details (for your IT person)</summary>
+    <p class="small">CVSS score: <strong>4.8</strong> &middot; Vector: <code>CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N</code><br>
+    CVE references: none listed<br>Detected by: nmap &middot; Confidence: 65%</p>
+    <p class="small">Detected &#x27;OpenSSH 6.6.1p1&#x27; on port 22. Based on the version banner only.</p>
+  </details>
+</article>
+<article class="card s-low" id="F-012">
+  <h3><span class="badge b-low">Low</span>Web interface has no encryption (HTTP only)</h3>
+  <p class="meta">F-012 &middot; Affects 2 devices &middot; <strong>Fix: At your next maintenance window</strong></p>
+  <dl>
+    <dt>What we found</dt><dd>A device or website is served over plain HTTP, and no secure (HTTPS) version was found.</dd>
+    <dt>Why it matters</dt><dd>Logins and data typed into it travel unencrypted and could be read by someone else on the network.</dd>
+    <dt>What to do</dt><dd>If it has a login page, enable HTTPS in its settings. For printers and other devices that cannot, keep them on a separate, restricted network.</dd>
+    <dt>Where</dt><dd><ul class="tight"><li>192.168.56.20 (fileserver.lan), port 80</li><li>192.168.56.40 (office-printer.lan), port 80</li></ul></dd>
+    
+  </dl>
+  <details><summary>Technical details (for your IT person)</summary>
+    <p class="small">CVSS score: <strong>3.7</strong> &middot; Vector: <code>CVSS:3.1/AV:A/AC:H/PR:N/UI:R/S:U/C:L/I:L/A:N</code><br>
+    CVE references: none listed<br>Detected by: nmap &middot; Confidence: 80%</p>
+    <p class="small">Open TCP port 80, service &#x27;http&#x27; (Apache httpd 2.2.22).</p>
+  </details>
+</article>
+<article class="card s-low" id="F-013">
+  <h3><span class="badge b-low">Low</span>TCP Timestamps Information Disclosure</h3>
+  <p class="meta">F-013 &middot; Affects 1 device &middot; <strong>Fix: At your next maintenance window</strong></p>
+  <dl>
+    <dt>What we found</dt><dd>The device reveals its uptime through a standard network feature.</dd>
+    <dt>Why it matters</dt><dd>This is minor information that helps an attacker guess which updates are missing.</dd>
+    <dt>What to do</dt><dd>No urgent action needed. It can be disabled in the operating system&#x27;s network settings.</dd>
+    <dt>Where</dt><dd><ul class="tight"><li>192.168.56.20 (fileserver.lan)</li></ul></dd>
+    
+  </dl>
+  <details><summary>Technical details (for your IT person)</summary>
+    <p class="small">CVSS score: <strong>2.6</strong> &middot; Vector: <code>AV:N/AC:H/Au:N/C:P/I:N/A:N</code><br>
+    CVE references: none listed<br>Detected by: openvas &middot; Confidence: 80%</p>
+    <p class="small">The remote host implements TCP timestamps and therefore allows to compute the uptime.
+The remote host implements TCP timestamps and therefore allows to compute the uptime.</p>
+  </details>
+</article><h2>Devices we found</h2><div class='tablewrap'><table><tr><th>Address</th><th>Name</th><th>Services visible</th><th>Worst issue</th></tr><tr><td>192.168.56.1</td><td>router.lan</td><td>domain (53), http (80), https (443)</td><td>Medium</td></tr><tr><td>192.168.56.20</td><td>fileserver.lan</td><td>ftp (21), ssh (22), telnet (23), http (80), netbios-ssn (139), microsoft-ds (445), mysql (3306)</td><td>Critical</td></tr><tr><td>192.168.56.30</td><td>frontdesk-pc.lan</td><td>msrpc (135), microsoft-ds (445), ms-wbt-server (3389)</td><td>Critical</td></tr><tr><td>192.168.56.40</td><td>office-printer.lan</td><td>http (80), ipp (631), jetdirect (9100)</td><td>Low</td></tr><tr><td>192.168.56.50</td><td>backup-nas.lan</td><td>ssh (22), https (443), redis (6379)</td><td>Critical</td></tr></table></div><h2>What this check covered</h2><p class='small'>Scope: 192.168.56.0/24<br>Scan depth: imported results &middot; Authorised by: n/a<br>Tools: Nmap + OpenVAS</p><h3 style='margin-top:1em'>Limits of this report</h3><ul class='tight small'><li>A scan is a snapshot. New weaknesses are discovered every week, so this should be repeated regularly (at least monthly).</li><li>Only the devices and network ranges listed under &#x27;Scope&#x27; were checked. Cloud services, websites hosted elsewhere, Wi-Fi security and staff behaviour (such as phishing) were not tested.</li><li>Some findings are based on version information a device reports about itself. Operating-system vendors sometimes fix problems without changing that version number, so items marked &#x27;likely&#x27; should be verified by your IT provider.</li><li>Devices that were switched off, or that block scanning, will not appear in this report.</li><li>This is an automated assessment, not a penetration test or a guarantee of security.</li></ul><h2>Plain-English glossary</h2><dl class='small'><dt>Port</dt><dd>A numbered &#x27;door&#x27; on a device through which a particular service (web, email, file sharing) is offered.</dd><dt>Patch / update</dt><dd>A fix released by the maker of software to close a security hole.</dd><dt>CVE</dt><dd>A public ID (like CVE-2017-0144) given to a known security flaw, so everyone can refer to the same one.</dd><dt>CVSS</dt><dd>A 0-10 score for how serious a flaw is. 9-10 Critical, 7-8.9 High, 4-6.9 Medium, 0.1-3.9 Low.</dd><dt>Firewall</dt><dd>A filter that decides which devices may talk to which services on your network.</dd><dt>VPN</dt><dd>An encrypted tunnel that lets staff reach internal systems safely from outside.</dd><dt>End of life</dt><dd>Software that its maker no longer provides security fixes for.</dd></dl><h2>Technical appendix</h2><div class='tablewrap'><table><tr><th>ID</th><th>Severity</th><th>CVSS</th><th>Issue</th><th>Affected</th><th>CVEs</th></tr><tr><td>F-001</td><td>Critical</td><td>10.0</td><td>Redis Server Unprotected by Password Authentication</td><td>192.168.56.50:6379</td><td>-</td></tr><tr><td>F-002</td><td>Critical</td><td>9.8</td><td>File server contains a known hidden back door (vsftpd 2.3.4)</td><td>192.168.56.20:21</td><td>CVE-2011-2523</td></tr><tr><td>F-003</td><td>Critical</td><td>9.8</td><td>Telnet remote login is open</td><td>192.168.56.20:23</td><td>-</td></tr><tr><td>F-004</td><td>Critical</td><td>9.3</td><td>Microsoft Windows SMBv1 Multiple Vulnerabilities (MS17-010)</td><td>192.168.56.30:445</td><td>CVE-2017-0143, CVE-2017-0144</td></tr><tr><td>F-005</td><td>Critical</td><td>9.0</td><td>MySQL / MariaDB weak password</td><td>192.168.56.20:3306</td><td>-</td></tr><tr><td>F-006</td><td>Critical</td><td>10.0</td><td>Apache HTTP Server End of Life (EOL) Detection</td><td>192.168.56.20:80</td><td>-</td></tr><tr><td>F-007</td><td>High</td><td>8.8</td><td>Windows file sharing (SMB) is reachable</td><td>192.168.56.20:139, 192.168.56.20:445</td><td>-</td></tr><tr><td>F-008</td><td>High</td><td>8.1</td><td>Remote Desktop (RDP) is reachable</td><td>192.168.56.30:3389</td><td>-</td></tr><tr><td>F-009</td><td>Medium</td><td>4.3</td><td>SSL/TLS: Report Weak Cipher Suites</td><td>192.168.56.1:443</td><td>CVE-2013-2566, CVE-2015-2808</td></tr><tr><td>F-010</td><td>Medium</td><td>5.0</td><td>SSL/TLS: Certificate Expired</td><td>192.168.56.30:3389</td><td>-</td></tr><tr><td>F-011</td><td>Medium</td><td>4.8</td><td>Remote-login software (OpenSSH) is very old</td><td>192.168.56.20:22</td><td>-</td></tr><tr><td>F-012</td><td>Low</td><td>3.7</td><td>Web interface has no encryption (HTTP only)</td><td>192.168.56.20:80, 192.168.56.40:80</td><td>-</td></tr><tr><td>F-013</td><td>Low</td><td>2.6</td><td>TCP Timestamps Information Disclosure</td><td>192.168.56.20</td><td>-</td></tr></table></div><p class='muted small'>Generated by vulnpipe 1.0.0.</p></main></body></html>

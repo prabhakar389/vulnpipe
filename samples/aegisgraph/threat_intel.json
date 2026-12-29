@@ -1,0 +1,62 @@
+{
+  "updated_at": "2026-12-26-offline-snapshot",
+  "description": "Bundled deterministic CISA KEV + FIRST EPSS snapshot for air-gapped AegisGraph demos.",
+  "cves": {
+    "CVE-2017-0144": {
+      "epss": 0.9718,
+      "epss_percentile": 0.9992,
+      "kev": true,
+      "kev_ransomware": true,
+      "kev_date_added": "2021-11-03",
+      "source": "offline_snapshot"
+    },
+    "CVE-2017-0143": {
+      "epss": 0.9412,
+      "epss_percentile": 0.9964,
+      "kev": true,
+      "kev_ransomware": true,
+      "kev_date_added": "2021-11-03",
+      "source": "offline_snapshot"
+    },
+    "CVE-2011-2523": {
+      "epss": 0.8920,
+      "epss_percentile": 0.9910,
+      "kev": false,
+      "kev_ransomware": false,
+      "kev_date_added": "",
+      "source": "offline_snapshot"
+    },
+    "CVE-2013-2566": {
+      "epss": 0.0421,
+      "epss_percentile": 0.7200,
+      "kev": false,
+      "kev_ransomware": false,
+      "kev_date_added": "",
+      "source": "offline_snapshot"
+    },
+    "CVE-2015-2808": {
+      "epss": 0.0315,
+      "epss_percentile": 0.6500,
+      "kev": false,
+      "kev_ransomware": false,
+      "kev_date_added": "",
+      "source": "offline_snapshot"
+    },
+    "CVE-2023-38545": {
+      "epss": 0.7420,
+      "epss_percentile": 0.9805,
+      "kev": false,
+      "kev_ransomware": false,
+      "kev_date_added": "",
+      "source": "offline_snapshot"
+    },
+    "CVE-2022-42889": {
+      "epss": 0.9685,
+      "epss_percentile": 0.9988,
+      "kev": true,
+      "kev_ransomware": false,
+      "kev_date_added": "2022-10-20",
+      "source": "offline_snapshot"
+    }
+  }
+}

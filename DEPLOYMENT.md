@@ -2,9 +2,11 @@
 
 ## What this package deploys
 
-This adds a Streamlit web dashboard to the existing VulnPipe Python CLI. It preserves the original Nmap/OpenVAS parsing, analysis, CVSS scoring, safety checks and report generation. The dashboard can generate a sample report, launch an authorised private-network scan, and download HTML/Markdown/JSON reports.
+This adds a Streamlit web dashboard to the existing VulnPipe Python CLI. It preserves the original Nmap/OpenVAS parsing, analysis, CVSS scoring, safety checks and report generation, and adds scan diffing, CSV/SARIF exports, and inline report previews. The dashboard can generate a sample report, import XML scans, launch an authorised private-network scan, compare two scans, and download HTML/Markdown/JSON/CSV/SARIF reports.
 
 **Architecture:** Dockerised Streamlit + Python CLI + Nmap. Greenbone/OpenVAS is a separate service and is connected over GVM TLS. This package does not bundle the large Greenbone feed/database stack.
+
+> **Hosting note (Vercel vs container VPS):** Standard Vercel Serverless Functions do not support persistent Streamlit WebSockets or raw-socket Nmap scans. `Dockerfile.vercel` keeps CORS and XSRF protection enabled and is only suitable for container runtimes; for reliable real scanning, deploy with `docker-compose.yml` on a VPS, or use a container host (Fly.io, Railway, Render) with private VPN access.
 
 ## Easiest reliable deployment: Ubuntu VPS + Docker Compose
 
